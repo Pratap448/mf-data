@@ -78,10 +78,14 @@ CRISIL-IBX FINANCIAL SERVICES 3-6 MONTHS DEBT,index-tracking scheme,153372.0,Kot
 CRISIL-IBX FINANCIAL SERVICES 9 TO 12 MONTHS DEBT,index-tracking scheme,153875.0,Kotak CRISIL-IBX Financial Services 9 to 12 Months Debt Index Fund - Direct Plan - Growth,2025-09-30,0.002,Kotak CRISIL-IBX Financial Services 9 to 12 Months Debt Index Fund - Direct Plan - Growth (153875) from 2025-09-30
 CRISIL-IBX FINANCIAL SERVICES 9-12 MONTHS DEBT,index-tracking scheme,153443.0,Aditya Birla Sun Life Crisil-IBX Financial Services 9-12 Months Debt Index Fund - Direct Plan - GROWTH,2025-03-24,0.002,Aditya Birla Sun Life Crisil-IBX Financial Services 9-12 Months Debt Index Fund - Direct Plan - GROWTH (153443) from 2025-03-24
 CRISIL-IBX GILT,index-tracking scheme,150706.0,SBI CRISIL IBX Gilt Index - April 2029 Fund - Direct Plan - Growth,2022-10-10,0.002,SBI CRISIL IBX Gilt Index - April 2029 Fund - Direct Plan - Growth (150706) from 2022-10-10
+CRISIL-IBX SDL- JUNE 2037,index-tracking scheme,154919.0,Nippon India CRISIL-IBX SDL- June 2037 Index Fund,2026-12-03,0.008,Nippon India CRISIL-IBX SDL- June 2037 Index Fund (154919) from 2026-12-03
 DOMESTIC GOLD PRICE,index-tracking scheme,105463.0,UTI - Gold Exchange Traded Fund - Direct Plan - Growth,2010-01-01,0.005,UTI - Gold Exchange Traded Fund - Direct Plan - Growth (105463) from 2010-01-01
 DOMESTIC SILVER PRICE,index-tracking scheme,149464.0,ICICI PRUDENTIAL SILVER ETF,2022-01-25,0.005,ICICI PRUDENTIAL SILVER ETF (149464) from 2022-01-25
-MSCI INDIA,index-tracking scheme,153314.0,Kotak MSCI India ETF,2025-02-25,0.001,Kotak MSCI India ETF (153314) from 2025-02-25
-MSCI INDIA DOMESTIC & WORLD HEALTHCARE 45,index-tracking scheme,148555.0,Edelweiss MSCI India Domestic & World Healthcare 45 Index Fund - Direct Plan - Growth,2020-11-02,0.002,Edelweiss MSCI India Domestic & World Healthcare 45 Index Fund - Direct Plan - Growth (148555) from 2020-11-02
+MSCI ACWI,"MSCI (INR, net total return)",,,2010-01-01,,
+MSCI EMERGING MARKETS,"MSCI (INR, net total return)",,,2010-01-01,,
+MSCI INDIA,"MSCI (INR, net total return)",,,2025-02-25,,
+MSCI USA,"MSCI (INR, net total return)",,,2010-01-01,,
+MSCI WORLD,"MSCI (INR, net total return)",,,2010-01-01,,
 NASDAQ 100,index-tracking scheme,149219.0,ICICI Prudential NASDAQ 100 Index Fund - Direct Plan - Growth,2011-03-30,0.002,ICICI Prudential NASDAQ 100 Index Fund - Direct Plan - Growth (149219) from 2021-10-19 | Motilal Oswal Nasdaq 100 ETF (114984) from 2011-03-30
 NASDAQ Q50,index-tracking scheme,149438.0,Motilal Oswal Nasdaq Q50 ETF,2021-12-29,0.001,Motilal Oswal Nasdaq Q50 ETF (149438) from 2021-12-29
 NIFTY,index-tracking scheme,119827.0,SBI NIFTY INDEX FUND - Direct Plan - Growth,2010-01-04,0.002,SBI NIFTY INDEX FUND - Direct Plan - Growth (119827) from 2013-01-02 | SBI NIFTY INDEX FUND - Regular Plan - Growth (102272) from 2010-01-04
@@ -99,7 +103,7 @@ NIFTY 200 QUALITY 30,index-tracking scheme,152859.0,UTI Nifty 200 Quality 30 Ind
 NIFTY 5 YEAR BENCHMARK G-SEC,index-tracking scheme,148620.0,Motilal Oswal Nifty 5 year benchmark G-Sec ETF,2020-12-15,0.001,Motilal Oswal Nifty 5 year benchmark G-Sec ETF (148620) from 2020-12-15
 NIFTY 5 YR BENCHMARK G-SEC,index-tracking scheme,149928.0,ICICI Prudential Nifty 5 yr Benchmark G-SEC ETF,2022-03-08,0.001,ICICI Prudential Nifty 5 yr Benchmark G-SEC ETF (149928) from 2022-03-08
 NIFTY 50,official NSE TRI + tracking-scheme extension,118581.0,Franklin India NSE Nifty 50 Index Fund - Direct Plan - Growth,2010-01-04,0.002,official NSE TRI 2010-01-04 → 2026-11-16 | Franklin India NSE Nifty 50 Index Fund - Direct Plan - Growth (118581) from 2013-01-01 | Quantum Nifty 50 ETF (108479) from 2010-01-04
-NIFTY 50 ARBITRAGE,official NSE TRI,,,2010-04-01,,official to 2026-11-27
+NIFTY 50 ARBITRAGE,official NSE TRI,,,2010-04-01,,official to 2026-12-03
 NIFTY 50 EQUAL WEIGHT,index-tracking scheme,141877.0,DSP Nifty 50 Equal Weight Index Fund - Direct Plan - Growth,2017-10-23,0.002,DSP Nifty 50 Equal Weight Index Fund - Direct Plan - Growth (141877) from 2017-10-23
 NIFTY 50 EXCHANGE TRADED,index-tracking scheme,115284.0,Invesco India Nifty 50 Exchange Traded Fund - Regular Plan - Growth,2011-06-16,0.001,Invesco India Nifty 50 Exchange Traded Fund - Regular Plan - Growth (115284) from 2011-06-16
 NIFTY 50 VALUE 20,index-tracking scheme,148721.0,Nippon India Nifty 50 Value 20 Index Fund - Direct Plan - Growth Option,2015-12-08,0.002,Nippon India Nifty 50 Value 20 Index Fund - Direct Plan - Growth Option (148721) from 2021-02-23 | Kotak Nifty 50 Value 20 ETF (135744) from 2015-12-08
@@ -121,14 +125,14 @@ NIFTY ALPHA LOW- VOLATILITY 30,index-tracking scheme,150487.0,Nippon India Nifty
 NIFTY ALPHA LOW-VOLATILITY 30,index-tracking scheme,150487.0,Nippon India Nifty Alpha Low Volatility 30 Index Fund - Direct Plan - Growth Option,2020-08-13,0.002,Nippon India Nifty Alpha Low Volatility 30 Index Fund - Direct Plan - Growth Option (150487) from 2022-08-22 | ICICI Prudential Nifty Alpha Low- Volatility 30 ETF (148456) from 2020-08-13
 NIFTY AUTO,official NSE TRI + tracking-scheme extension,150643.0,ICICI Prudential Nifty Auto Index Fund - Direct Plan - Growth,2010-01-04,0.002,official NSE TRI 2010-01-04 → 2026-11-16 | ICICI Prudential Nifty Auto Index Fund - Direct Plan - Growth (150643) from 2022-10-12 | ICICI Prudential Nifty Auto ETF (149463) from 2022-01-13
 NIFTY BANK,official NSE TRI + tracking-scheme extension,147620.0,Motilal Oswal Nifty Bank Index Fund - Direct Plan - Growth,2010-01-04,0.002,official NSE TRI 2010-01-04 → 2026-11-16 | Motilal Oswal Nifty Bank Index Fund - Direct Plan - Growth (147620) from 2019-09-11 | Kotak Nifty Bank ETF (133122) from 2014-12-10
-NIFTY BHARAT BOND INDEX - APRIL 2030,official NSE TRI,,,2019-11-29,,official to 2026-11-27
+NIFTY BHARAT BOND INDEX - APRIL 2030,official NSE TRI,,,2019-11-29,,official to 2026-12-03
 NIFTY CAPITAL MARKET,index-tracking scheme,153138.0,Motilal Oswal Nifty Capital Market Index Fund - Direct Plan - Growth,2024-12-20,0.002,Motilal Oswal Nifty Capital Market Index Fund - Direct Plan - Growth (153138) from 2024-12-20
 NIFTY CAPITAL MARKETS,index-tracking scheme,152951.0,Tata Nifty Capital Markets Index Fund - Direct Plan - Growth Option,2024-10-30,0.002,Tata Nifty Capital Markets Index Fund - Direct Plan - Growth Option (152951) from 2024-10-30
 NIFTY CEMENTS,index-tracking scheme,154476.0,Groww Nifty Cements ETF,2026-07-27,0.001,Groww Nifty Cements ETF (154476) from 2026-07-27
 NIFTY CHEMICAL,index-tracking scheme,154719.0,Invesco India Nifty Chemical Index Fund - Direct Plan - Growth,2026-10-08,0.002,Invesco India Nifty Chemical Index Fund - Direct Plan - Growth (154719) from 2026-10-08
 NIFTY CHEMICALS,index-tracking scheme,153934.0,Kotak Nifty Chemicals ETF,2025-11-18,0.001,Kotak Nifty Chemicals ETF (153934) from 2025-11-18
 NIFTY COMMODITIES,index-tracking scheme,153353.0,Kotak Nifty Commodities Index Fund - Direct Plan - Growth,2022-12-16,0.002,Kotak Nifty Commodities Index Fund - Direct Plan - Growth (153353) from 2025-03-18 | ICICI Prudential Nifty Commodities ETF (151207) from 2022-12-16
-NIFTY COMPOSITE G-SEC INDEX,official NSE TRI,,,2015-10-13,,official to 2026-11-27
+NIFTY COMPOSITE G-SEC INDEX,official NSE TRI,,,2015-10-13,,official to 2026-12-03
 NIFTY ENERGY,official NSE TRI + tracking-scheme extension,154594.0,Axis Nifty Energy Index Fund - Direct Plan - Growth Option,2010-01-04,0.002,official NSE TRI 2010-01-04 → 2026-11-16 | Axis Nifty Energy Index Fund - Direct Plan - Growth Option (154594) from 2026-09-02 | Motilal Oswal Nifty Energy ETF (153931) from 2025-10-16
 NIFTY EV & NEW AGE AUTOMOTIVE,index-tracking scheme,154838.0,Axis Nifty EV & New Age Automotive Index Fund - Direct Plan - Growth,2024-08-09,0.002,Axis Nifty EV & New Age Automotive Index Fund - Direct Plan - Growth (154838) from 2026-11-12 | Groww Nifty EV & New Age Automotive ETF (152764) from 2024-08-09
 NIFTY EV AND NEW AGE AUTOMOTIVE,index-tracking scheme,152715.0,Mirae Asset Nifty EV and New Age Automotive ETF,2024-07-11,0.001,Mirae Asset Nifty EV and New Age Automotive ETF (152715) from 2024-07-11
