@@ -48,6 +48,45 @@ def theme_of(row):
     return "Other theme", ["NIFTY 500"]
 
 
+OVERSEAS = [  # first match wins; checked on scheme name for overseas FoFs / international funds
+    (r"treasury|\bbond|\bdebt|fixed income", None),  # overseas debt FoFs: no equity benchmark
+    (r"nasdaq", "NASDAQ 100|MSCI USA"),
+    (r"s&p|\bus\b|u\.s\.|america|\busa\b", "S&P 500|MSCI USA"),
+    (r"emerging", "MSCI EMERGING MARKETS|MSCI ACWI"),
+    (r".", "MSCI WORLD"),  # world / global / international / thematic-overseas (incl. world gold mining, energy)
+]
+
+
+def overseas_benchmark(row):
+    """Overseas FoFs and international index funds/ETFs not tracking an Indian index."""
+    cat, name = str(row.sebi_category), str(row.scheme_name)
+    is_ovs = re.search(r"overseas", cat, re.I) or (
+        re.search(r"fof|fund of fund|index fund|etf", cat, re.I)
+        and re.search(r"world|global|international|overseas|nasdaq|s&p 500|\bus\b|emerging|hang seng|china|japan|taiwan", name, re.I))
+    if not is_ovs:
+        return None
+    if re.search(r"index fund|etf", cat, re.I):
+        ti = B.tracked_index(name)
+        if ti and re.search(r"nasdaq|s&p|hang seng|nyse|fang", ti, re.I):
+            return ti
+    for pat, b in OVERSEAS:
+        if re.search(pat, name, re.I):
+            return b or "NONE"
+    return "MSCI WORLD"
+
+
+OVERSEAS_REGION = {"NASDAQ 100|MSCI USA": "US", "S&P 500|MSCI USA": "US", "MSCI EMERGING MARKETS|MSCI ACWI": "Emerging Markets",
+                   "MSCI WORLD": "Global", "NONE": "Overseas Debt"}
+
+
+def overseas_peer(row):
+    """AMFI uses two labels for overseas FoFs; merge them and split peers by region (US / Global / EM / Debt)."""
+    if not re.search(r"overseas", str(row.sebi_category), re.I):
+        return None
+    b = overseas_benchmark(row)
+    return f"FoF Overseas | {OVERSEAS_REGION.get(b, 'Global')}"
+
+
 def bench_map(master):
     rules = pd.read_csv(C.CONFIG / "benchmark_map.csv")
     over = pd.read_csv(C.CONFIG / "scheme_benchmark_overrides.csv")
@@ -60,6 +99,9 @@ def bench_map(master):
         if th:
             return "|".join(cands)  # resolved to the first candidate with data after benchmarks are built
         cat_txt = f"{row.sebi_category} {row.scheme_name}"
+        ov = overseas_benchmark(row)
+        if ov:
+            return None if ov == "NONE" else ov
         if re.search(r"\bgold\b", cat_txt, re.I) and re.search(r"etf|fof|fund of fund", str(row.sebi_category), re.I) \
                 and not re.search(r"silver", str(row.sebi_category), re.I):
             return "DOMESTIC GOLD PRICE"
@@ -102,7 +144,7 @@ def sibling_map(master):
 def peer_key(row):
     """Peer group for ranking: SEBI category + plan; index funds/ETFs grouped by the index they track.
     Close-ended / interval schemes are kept in their own groups."""
-    cat = row.sebi_category or ""
+    cat = overseas_peer(row) or row.sebi_category or ""
     th, _ = theme_of(row)
     if th:
         cat = f"{cat} | {th}"
@@ -402,7 +444,7 @@ def main(offline=False):
     tri = None
     if not offline:
         log("Building benchmark series…")
-        names = sorted({n for v in need.benchmark_index.dropna() for n in str(v).split("|")} | {"NIFTY 50", "NIFTY 500"})
+        names = sorted({n for v in need.benchmark_index.dropna() for n in str(v).split("|")} | {"NIFTY 50", "NIFTY 500"} | B.MSCI_NAMES())
         res = safe("benchmarks", status, B.build, names, need, navs, asof, log, default=None)
         if res is not None:
             tri, srcs = res

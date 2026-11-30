@@ -8,7 +8,7 @@ data/benchmark_sources.csv for audit.
 """
 import re
 import numpy as np, pandas as pd
-from . import config as C, indices
+from . import config as C, indices, msci
 
 TRACK_RE = re.compile(r"((nifty|sensex|bse|s&p|nasdaq|msci|crisil)[\w\s&\-:]*?)(?=\s+(index|etf|fund|fof)\b)", re.I)
 
@@ -86,6 +86,10 @@ def commodity_candidates(master, metal):
     return m[m.option != "IDCW/Other"]
 
 
+def MSCI_NAMES():
+    return set(msci.table().name)
+
+
 def build(names, master, navs, asof, log=print):
     """Return (tri_df[index,date,tri], sources_df) for the requested benchmark names."""
     composites.master = master
@@ -102,6 +106,13 @@ def build(names, master, navs, asof, log=print):
             src.append(dict(benchmark_index=name, source="manual file", amfi_code=None, scheme_name=None,
                             first_date=man.date.min().date(), er_addback=None))
             log(f"  Benchmark {name}: manual file ({len(man)} rows)")
+            continue
+        ms = msci.series(name, log) if name in MSCI_NAMES() else None
+        if ms is not None and len(ms):
+            frames.append(pd.DataFrame({"index": name, "date": ms.index, "tri": ms.values}))
+            src.append(dict(benchmark_index=name, source="MSCI (INR, net total return)", amfi_code=None,
+                            scheme_name=None, first_date=ms.index[0].date(), er_addback=None))
+            log(f"  Benchmark {name}: MSCI {ms.index[0].date()} → {ms.index[-1].date()}")
             continue
         if name in COMMODITY:
             c = commodity_candidates(master, COMMODITY[name])
