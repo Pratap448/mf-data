@@ -123,6 +123,14 @@ def run():
     holdings.download_amc = lambda row, target, s, outdir, log: ({"amc": row.amc, "page": row.page_url,
                                                                  "links_found": 0, "files": 0, "status": "test"}, [])
     holdings.requests.get = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("offline test"))
+    from mfrepo import msci
+    calls = []
+
+    def fake_msci(code, variant="NETR", currency="INR", start=None, end=None):
+        calls.append(start)
+        d = pd.bdate_range(pd.Timestamp(start) if start is not None else "2010-01-01", TODAY)
+        return pd.DataFrame({"date": d, "tri": 100 * (1.0003 ** np.arange(len(d)))})
+    msci.fetch = fake_msci
     indices._fetch_year = fake_year
     indices._session = lambda: None
     indices.time.sleep = lambda *_: None
@@ -132,7 +140,23 @@ def run():
     _sys.argv.remove("--full")
     C.FULL_REFRESH_WEEKDAY = (TODAY.weekday() + 1) % 7            # make today a "daily top-up" day
     n_before = sum(len(pd.read_parquet(f)) for f in (C.OUT / "nav").glob("*.parquet"))
+    calls.clear()
     build.main()                                                  # second run: daily incremental
+    assert calls and all(c is not None for c in calls), "MSCI daily run should fetch only recent days"
+    bt = pd.read_csv(C.OUT / "benchmark_tri.csv.gz")
+    w = bt[bt["index"] == "MSCI WORLD"]
+    assert len(w) > 4000 and w.date.min().startswith("2010"), "MSCI WORLD history missing"
+    assert not w.date.duplicated().any()
+    row = lambda c, n: pd.Series({"sebi_category": c, "scheme_name": n, "amc": "X"})
+    ob = build.overseas_benchmark
+    assert ob(row("Other Scheme - FoF Overseas", "DSP World Gold Mining Overseas Equity Omni FoF - Direct Plan - Growth")) == "MSCI WORLD"
+    assert ob(row("Other Scheme - FoF Overseas", "Motilal Oswal Nasdaq 100 FoF - Direct")) == "NASDAQ 100|MSCI USA"
+    assert ob(row("Other Scheme - FoF Overseas", "Kotak Global Emerging Market Overseas Equity Omni FoF")) == "MSCI EMERGING MARKETS|MSCI ACWI"
+    assert ob(row("Other Scheme - FoF Domestic", "SBI Gold Fund")) is None
+    assert ob(row("Other Scheme - FoF Overseas", "DSP US Specific Debt Passive FoF")) == "NONE"
+    r1 = row("Other Scheme - FoF Overseas", "Franklin US Opportunities Equity Active FoF"); r1["plan"] = "Direct"
+    r2 = row("Overseas Fund of Funds - Fund of Funds investing overseas", "Mirae Asset NYSE FANG+ US ETF FoF"); r2["plan"] = "Direct"
+    assert build.peer_key(r1) == build.peer_key(r2) == "FoF Overseas | US | Direct", build.peer_key(r2)
     n_after = sum(len(pd.read_parquet(f)) for f in (C.OUT / "nav").glob("*.parquet"))
     assert n_after >= n_before, (n_before, n_after)
     info = json.loads((C.OUT / "run_info.json").read_text())
