@@ -1,5 +1,8 @@
 theme,pattern,benchmarks
-International,global|international|world|overseas|\bus\b|nasdaq|asian|china|japan,S&P 500|NASDAQ 100
+International,nasdaq,NASDAQ 100|MSCI USA
+International,\bus\b|s&p|america|\busa\b,S&P 500|MSCI USA
+International,emerging,MSCI EMERGING MARKETS|MSCI ACWI
+International,global|international|world|overseas|asian|china|japan,MSCI WORLD|MSCI ACWI
 PSU,\bpsu\b|\bpse\b|public sector|\bcpse\b,NIFTY PSE|BSE PSU
 PSU Bank,psu bank,NIFTY PSU BANK|NIFTY BANK
 Banking & Financial Services,bank|financial|finserv|bfsi,NIFTY FINANCIAL SERVICES|NIFTY BANK
