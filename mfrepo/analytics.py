@@ -75,6 +75,29 @@ def clean(s):
     return s[~s.index.duplicated(keep="last")].sort_index()
 
 
+UNIT_FACTORS = (1000, 100, 10, 1 / 5, 1 / 10, 1 / 20, 1 / 50, 1 / 100, 1 / 1000)
+
+
+def adjust_units(s, tol=0.08):
+    """Put the whole NAV history on today's units after a face-value change or unit split (e.g. Rs 1000 -> Rs 100),
+    which otherwise looks like a -90% day. Only lasting jumps close to a standard factor are adjusted,
+    so write-downs and one-day data spikes are left alone."""
+    if len(s) < 3:
+        return s
+    r = (s / s.shift()).to_numpy()
+    idx = np.flatnonzero((r > 4) | (r < 0.25))
+    if not len(idx):
+        return s
+    v = s.to_numpy(dtype="float64").copy()
+    raw = v.copy()
+    for i in idx:
+        f = min(UNIT_FACTORS, key=lambda x: abs(np.log(r[i] / x)))
+        later = np.median(raw[i:i + 5]) / raw[i - 1]
+        if abs(r[i] / f - 1) <= tol and abs(later / f - 1) <= 2 * tol:
+            v[:i] *= f
+    return pd.Series(v, index=s.index, name=s.name)
+
+
 def value_on(s, d, tol_days=7):
     """Level on or before d (None if no data within tol_days before d)."""
     s = s[s.index <= d]
@@ -460,14 +483,13 @@ class Repo:
     def nav(self, code):
         n = self._load_nav()
         code = int(code)
-        if code not in n.index:
-            sib = self.master.set_index("amfi_code").get("nav_source_code")
-            if sib is not None and code in sib.index and pd.notna(sib.loc[code]):
-                code = int(sib.loc[code])
+        sib = self.master.set_index("amfi_code").get("nav_source_code")   # IDCW lines use their Growth sister's NAV
+        if sib is not None and code in sib.index and pd.notna(sib.loc[code]) and int(sib.loc[code]) in n.index:
+            code = int(sib.loc[code])
         if code not in n.index:
             return pd.Series(dtype=float)
         g = n.loc[[code]]
-        return clean(pd.Series(g["nav"].to_numpy(), index=g["date"].to_numpy()))
+        return adjust_units(clean(pd.Series(g["nav"].to_numpy(), index=g["date"].to_numpy())))
 
     def benchmark(self, name):
         if self._bm is None:
