@@ -87,7 +87,7 @@ MSCI INDIA,"MSCI (INR, net total return)",,,2025-02-25,,
 MSCI INDIA CAPITAL MARKETS SELECT,index-tracking scheme,155018.0,Mirae Asset MSCI India Capital Markets Select ETF,2026-12-22,0.001,Mirae Asset MSCI India Capital Markets Select ETF (155018) from 2026-12-22
 MSCI USA,"MSCI (INR, net total return)",,,2010-01-01,,
 MSCI WORLD,"MSCI (INR, net total return)",,,2010-01-01,,
-NASDAQ 100,index-tracking scheme,149219.0,ICICI Prudential NASDAQ 100 Index Fund,2011-03-30,0.002,ICICI Prudential NASDAQ 100 Index Fund (149219) from 2021-10-19 | Motilal Oswal Nasdaq 100 ETF (114984) from 2011-03-30
+NASDAQ 100,index-tracking scheme,149219.0,ICICI Prudential NASDAQ 100 Index Fund - Direct Plan - Growth,2011-03-30,0.002,ICICI Prudential NASDAQ 100 Index Fund - Direct Plan - Growth (149219) from 2021-10-19 | Motilal Oswal Nasdaq 100 ETF (114984) from 2011-03-30
 NASDAQ Q50,index-tracking scheme,149438.0,Motilal Oswal Nasdaq Q50 ETF,2021-12-29,0.001,Motilal Oswal Nasdaq Q50 ETF (149438) from 2021-12-29
 NIFTY,index-tracking scheme,119827.0,SBI NIFTY INDEX FUND,2010-01-04,0.002,SBI NIFTY INDEX FUND (119827) from 2013-01-02 | SBI NIFTY INDEX FUND (102272) from 2010-01-04
 NIFTY 10 YR BENCHMARK G-SEC,official NSE TRI + tracking-scheme extension,151196.0,ICICI Prudential Nifty 10 yr Benchmark G-sec ETF,2011-01-03,0.001,official NSE TRI 2011-01-03 → 2026-11-16 | ICICI Prudential Nifty 10 yr Benchmark G-sec ETF (151196) from 2022-12-14
@@ -104,7 +104,7 @@ NIFTY 200 QUALITY 30,index-tracking scheme,152859.0,UTI Nifty 200 Quality 30 Ind
 NIFTY 5 YEAR BENCHMARK G-SEC,index-tracking scheme,148620.0,Motilal Oswal Nifty 5 year benchmark G-Sec ETF,2020-12-15,0.001,Motilal Oswal Nifty 5 year benchmark G-Sec ETF (148620) from 2020-12-15
 NIFTY 5 YR BENCHMARK G-SEC,index-tracking scheme,149928.0,ICICI Prudential Nifty 5 yr Benchmark G-SEC ETF,2022-03-08,0.001,ICICI Prudential Nifty 5 yr Benchmark G-SEC ETF (149928) from 2022-03-08
 NIFTY 50,official NSE TRI + tracking-scheme extension,118581.0,Franklin India NSE Nifty 50 Index Fund,2010-01-04,0.002,official NSE TRI 2010-01-04 → 2026-11-16 | Franklin India NSE Nifty 50 Index Fund (118581) from 2013-01-01 | Quantum Nifty 50 ETF (108479) from 2010-01-04
-NIFTY 50 ARBITRAGE,official NSE TRI,,,2010-04-01,,official to 2026-12-24
+NIFTY 50 ARBITRAGE,official NSE TRI,,,2010-04-01,,official to 2026-12-28
 NIFTY 50 EQUAL WEIGHT,index-tracking scheme,141877.0,DSP Nifty 50 Equal Weight Index Fund,2017-10-23,0.002,DSP Nifty 50 Equal Weight Index Fund (141877) from 2017-10-23
 NIFTY 50 EXCHANGE TRADED,index-tracking scheme,115284.0,Invesco India Nifty 50 Exchange Traded Fund,2011-06-16,0.001,Invesco India Nifty 50 Exchange Traded Fund (115284) from 2011-06-16
 NIFTY 50 VALUE 20,index-tracking scheme,148721.0,Nippon India Nifty 50 Value 20 Index Fund,2015-12-08,0.002,Nippon India Nifty 50 Value 20 Index Fund (148721) from 2021-02-23 | Kotak Nifty 50 Value 20 ETF (135744) from 2015-12-08
@@ -126,14 +126,14 @@ NIFTY ALPHA LOW- VOLATILITY 30,index-tracking scheme,150487.0,Nippon India Nifty
 NIFTY ALPHA LOW-VOLATILITY 30,index-tracking scheme,150487.0,Nippon India Nifty Alpha Low Volatility 30 Index Fund,2020-08-13,0.002,Nippon India Nifty Alpha Low Volatility 30 Index Fund (150487) from 2022-08-22 | ICICI Prudential Nifty Alpha Low- Volatility 30 ETF (148456) from 2020-08-13
 NIFTY AUTO,official NSE TRI + tracking-scheme extension,150643.0,ICICI Prudential Nifty Auto Index Fund,2010-01-04,0.002,official NSE TRI 2010-01-04 → 2026-11-16 | ICICI Prudential Nifty Auto Index Fund (150643) from 2022-10-12 | ICICI Prudential Nifty Auto ETF (149463) from 2022-01-13
 NIFTY BANK,official NSE TRI + tracking-scheme extension,147620.0,Motilal Oswal Nifty Bank Index Fund,2010-01-04,0.002,official NSE TRI 2010-01-04 → 2026-11-16 | Motilal Oswal Nifty Bank Index Fund (147620) from 2019-09-11 | Kotak Nifty Bank ETF (133122) from 2014-12-10
-NIFTY BHARAT BOND INDEX - APRIL 2030,official NSE TRI,,,2019-11-29,,official to 2026-12-24
+NIFTY BHARAT BOND INDEX - APRIL 2030,official NSE TRI,,,2019-11-29,,official to 2026-12-28
 NIFTY CAPITAL MARKET,index-tracking scheme,153138.0,Motilal Oswal Nifty Capital Market Index Fund,2024-12-20,0.002,Motilal Oswal Nifty Capital Market Index Fund (153138) from 2024-12-20
 NIFTY CAPITAL MARKETS,index-tracking scheme,152951.0,Tata Nifty Capital Markets Index Fund,2024-10-30,0.002,Tata Nifty Capital Markets Index Fund (152951) from 2024-10-30
 NIFTY CEMENTS,index-tracking scheme,154476.0,Groww Nifty Cements ETF,2026-07-27,0.001,Groww Nifty Cements ETF (154476) from 2026-07-27
 NIFTY CHEMICAL,index-tracking scheme,154719.0,Invesco India Nifty Chemical Index Fund,2026-10-08,0.002,Invesco India Nifty Chemical Index Fund (154719) from 2026-10-08
 NIFTY CHEMICALS,index-tracking scheme,153934.0,Kotak Nifty Chemicals ETF,2025-11-18,0.001,Kotak Nifty Chemicals ETF (153934) from 2025-11-18
 NIFTY COMMODITIES,index-tracking scheme,153353.0,Kotak Nifty Commodities Index Fund,2022-12-16,0.002,Kotak Nifty Commodities Index Fund (153353) from 2025-03-18 | ICICI Prudential Nifty Commodities ETF (151207) from 2022-12-16
-NIFTY COMPOSITE G-SEC INDEX,official NSE TRI,,,2015-10-13,,official to 2026-12-24
+NIFTY COMPOSITE G-SEC INDEX,official NSE TRI,,,2015-10-13,,official to 2026-12-28
 NIFTY ENERGY,official NSE TRI + tracking-scheme extension,154594.0,Axis Nifty Energy Index Fund,2010-01-04,0.002,official NSE TRI 2010-01-04 → 2026-11-16 | Axis Nifty Energy Index Fund (154594) from 2026-09-02 | Motilal Oswal Nifty Energy ETF (153931) from 2025-10-16
 NIFTY EV & NEW AGE AUTOMOTIVE,index-tracking scheme,154838.0,Axis Nifty EV & New Age Automotive Index Fund,2024-08-09,0.002,Axis Nifty EV & New Age Automotive Index Fund (154838) from 2026-11-12 | Groww Nifty EV & New Age Automotive ETF (152764) from 2024-08-09
 NIFTY EV AND NEW AGE AUTOMOTIVE,index-tracking scheme,152715.0,Mirae Asset Nifty EV and New Age Automotive ETF,2024-07-11,0.001,Mirae Asset Nifty EV and New Age Automotive ETF (152715) from 2024-07-11
@@ -257,7 +257,7 @@ NIFTY500 QUALITY 50,index-tracking scheme,153470.0,Nippon India Nifty 500 Qualit
 NIFTY500 SHARIAH,index-tracking scheme,154197.0,UTI Nifty500 Shariah Index Fund,2026-02-26,0.002,UTI Nifty500 Shariah Index Fund (154197) from 2026-02-26
 NIFTY500 VALUE 50,index-tracking scheme,151739.0,UTI Nifty 500 Value 50 Index Fund,2023-05-12,0.002,UTI Nifty 500 Value 50 Index Fund (151739) from 2023-05-12
 NIFTYIT,official NSE TRI + tracking-scheme extension,150468.0,ICICI Prudential Nifty IT Index Fund,2010-01-04,0.002,official NSE TRI 2010-01-04 → 2026-11-16 | ICICI Prudential Nifty IT Index Fund (150468) from 2022-08-19 | ICICI Prudential Nifty IT ETF (148466) from 2020-08-18
-S&P 500,index-tracking scheme,148381.0,Motilal Oswal S&P 500 Index Fund,2020-04-29,0.002,Motilal Oswal S&P 500 Index Fund (148381) from 2020-04-29
+S&P 500,index-tracking scheme,148381.0,Motilal Oswal S&P 500 Index Fund - Direct Plan - GROWTH,2020-04-29,0.002,Motilal Oswal S&P 500 Index Fund - Direct Plan - GROWTH (148381) from 2020-04-29
 S&P 500 TOP 50,index-tracking scheme,149169.0,Mirae Asset S&P 500 Top 50 ETF,2021-09-21,0.001,Mirae Asset S&P 500 Top 50 ETF (149169) from 2021-09-21
 LIQUID COMPOSITE: NIFTY 1D RATE + NIFTY FIN SERVICES 3-6M DEBT (50:50),composite of official NSE indices,,,2011-01-03,,NIFTY 1D RATE INDEX 0.5 + NIFTY FINANCIAL SERVICES 3 TO 6 MONTHS DEBT 0.5
 ULTRA SHORT COMPOSITE: NIFTY FIN SERVICES 3-6M DEBT + NIFTY 1D RATE (80:20),composite of official NSE indices,,,2011-01-03,,NIFTY FINANCIAL SERVICES 3 TO 6 MONTHS DEBT 0.8 + NIFTY 1D RATE INDEX 0.2
