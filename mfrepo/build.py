@@ -141,10 +141,39 @@ def sibling_map(master):
     return out
 
 
+# SEBI's Feb-2026 circular renamed scheme categories; AMFI carries old and new labels side by side while AMCs move over.
+# Peer groups use one label (the old one) per category. sebi_category itself is left as AMFI publishes it.
+CATEGORY_ALIASES = {
+    "Equity Scheme - ELSS- Tax Saver Fund": "Equity Scheme - ELSS",
+    "Equity Scheme - Sectoral Fund": "Equity Scheme - Sectoral/ Thematic",
+    "Equity Scheme - Thematic Fund": "Equity Scheme - Sectoral/ Thematic",
+    "Hybrid Scheme - Balanced Advantage Fund/ Dynamic Asset Allocation":
+        "Hybrid Scheme - Dynamic Asset Allocation or Balanced Advantage",
+    "Hybrid Scheme - Equity Savings Fund": "Hybrid Scheme - Equity Savings",
+    "Hybrid Scheme - Multi Asset Allocation Fund": "Hybrid Scheme - Multi Asset Allocation",
+    "Debt Scheme - Banking and PSU Debt Fund": "Debt Scheme - Banking and PSU Fund",
+    "Debt Scheme - Dynamic Term Fund": "Debt Scheme - Dynamic Bond",
+    "Debt Scheme - Ultra Short Term Fund": "Debt Scheme - Ultra Short Duration Fund",
+    "Debt Scheme - Ultra Short to Short Term Fund": "Debt Scheme - Low Duration Fund",
+    "Debt Scheme - Short Term Fund": "Debt Scheme - Short Duration Fund",
+    "Debt Scheme - Medium Term Fund": "Debt Scheme - Medium Duration Fund",
+    "Debt Scheme - Medium to Long Term Fund": "Debt Scheme - Medium to Long Duration Fund",
+    "Debt Scheme - Long Term Fund": "Debt Scheme - Long Duration Fund",
+}
+
+
+def canonical_category(cat):
+    """One label per SEBI category, whichever of the old / new AMFI names the scheme carries."""
+    c = " ".join(str(cat or "").split())
+    c = re.sub(r"^Income/Debt Oriented Schemes? - ", "Debt Scheme - ", c)
+    c = re.sub(r"^(Equity|Hybrid|Debt|Solution Oriented) Schemes?\s*\**\s* - ", r"\1 Scheme - ", c)
+    return CATEGORY_ALIASES.get(c, c)
+
+
 def peer_key(row):
     """Peer group for ranking: SEBI category + plan; index funds/ETFs grouped by the index they track.
     Close-ended / interval schemes are kept in their own groups."""
-    cat = overseas_peer(row) or row.sebi_category or ""
+    cat = overseas_peer(row) or (canonical_category(row.sebi_category) if isinstance(row.sebi_category, str) else "")
     th, _ = theme_of(row)
     if th:
         cat = f"{cat} | {th}"
