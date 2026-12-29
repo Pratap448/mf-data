@@ -87,6 +87,77 @@ def overseas_peer(row):
     return f"FoF Overseas | {OVERSEAS_REGION.get(b, 'Global')}"
 
 
+LINE_KEY = ["amc", "line_name", "sebi_category", "plan"]   # line_name = AMFI base name: scheme_name varies by day
+
+
+def _return_over(s, days=365):
+    """Annualised % return over the last year, or since inception for funds 90-365 days old."""
+    span = min(days, (s.index[-1] - s.index[0]).days)
+    if span < 90:
+        return np.nan
+    a = s[:s.index[-1] - pd.Timedelta(days=span)]
+    return ((s.iloc[-1] / a.iloc[-1]) ** (365 / span) - 1) * 100
+
+
+def resolve_lines(master, navs):
+    """AMFI's file no longer names the plan / option of every line, so one fund can show several 'Regular Growth' lines.
+    Correct what can be shown to be wrong, then mark one line per fund and plan as the one used for ranks and averages.
+      0. no NAV in the last 15 days                                -> closed, never ranked
+      1. has a reinvestment ISIN while a sister line does not       -> IDCW, not Growth
+      2. plan not given by AMFI, no Direct line for the fund, started 2013 or later,
+         return higher than the sister line                          -> Direct, not Regular
+      3. still more than one (retail / institutional / unclaimed)   -> peer_line True for one, False for the rest
+    `line_fix` records every change."""
+    m = master.copy()
+    m["line_fix"], m["peer_line"] = None, True
+    m["line_name"] = [base_name(r) for r in m.itertuples()]
+    if navs is None or not len(navs):
+        return m.drop(columns="line_name")
+    last = navs.groupby("amfi_code").date.max()
+    current = set(last.index[last >= last.max() - pd.Timedelta(days=15)])
+    growth = (m.option == "Growth") & (m.scheme_type == "Open Ended") & m.amfi_code.isin(last.index)
+    live = growth & m.amfi_code.isin(current)
+    m.loc[growth & ~live, "peer_line"] = False                                            # closed lines never rank
+    d = m[live]
+    d = d[d.duplicated(LINE_KEY, keep=False)]
+    ser = {c: A.adjust_units(A.clean(pd.Series(g.nav.to_numpy(), index=g.date.to_numpy())))
+           for c, g in navs[navs.amfi_code.isin(d.amfi_code)].groupby("amfi_code")}
+    ret = {c: _return_over(x) for c, x in ser.items()}
+    first = {c: x.index[0] for c, x in ser.items()}
+    has_direct = set(map(tuple, m[live & (m.plan == "Direct")][LINE_KEY[:3]].astype(str).to_numpy()))
+
+    for key, g in d.groupby(LINE_KEY, dropna=False):                                      # rule 1
+        if g.isin_reinv.notna().any() and g.isin_reinv.isna().any():
+            i = g.index[g.isin_reinv.notna()]
+            m.loc[i, "option"], m.loc[i, "line_fix"] = "IDCW/Other", "Growth -> IDCW"
+    d = m.loc[d.index]
+    d = d[d.option == "Growth"]
+    for key, g in d[d.plan == "Regular"].groupby(LINE_KEY, dropna=False):                  # rule 2
+        if len(g) < 2 or tuple(map(str, key[:3])) in has_direct:
+            continue
+        r = g.amfi_code.map(ret)
+        ok = (g.option_source == "isin") & (g.amfi_code.map(first) >= pd.Timestamp("2013-01-01"))
+        top = r[ok].max()
+        if pd.notna(top) and top >= r.max() - 0.005 and top - r.min() >= 0.02:
+            i = g.index[ok & (r >= top - 0.005)]
+            m.loc[i, "plan"], m.loc[i, "line_fix"] = "Direct", "Regular -> Direct"
+    d = m.loc[d.index]
+    for key, g in d.groupby(LINE_KEY, dropna=False):                                      # rule 3
+        if len(g) < 2:
+            continue
+        x = pd.DataFrame({"ret": g.amfi_code.map(ret), "first": g.amfi_code.map(first),
+                          "amfi": g.option_source != "isin", "code": g.amfi_code})
+        x["dead"] = ~(x.ret.abs() > 1e-6)                                                  # unclaimed-money lines: NAV frozen
+        x["late"] = x["first"] > x["first"].min() + pd.Timedelta(days=365)
+        eq = bool(re.match(r"(equity|hybrid)", str(key[2]), re.I))
+        x["order"] = x.ret if eq else -x.ret
+        best = x.sort_values(["dead", "late", "amfi", "order", "code"], ascending=[True, True, False, True, True]).index[0]
+        m.loc[g.index.difference([best]), "peer_line"] = False
+    n = m.line_fix.value_counts().to_dict()
+    log(f"  duplicate lines: {n} | kept out of ranks: {int((~m.peer_line).sum())}")
+    return m.drop(columns="line_name")
+
+
 def bench_map(master):
     rules = pd.read_csv(C.CONFIG / "benchmark_map.csv")
     over = pd.read_csv(C.CONFIG / "scheme_benchmark_overrides.csv")
@@ -110,7 +181,7 @@ def bench_map(master):
         if re.search(r"index fund|etf", str(row.sebi_category), re.I):
             return B.tracked_index(row.scheme_name)  # index funds / ETFs: the index they track
         for t, b in zip(rules.match_text, rules.benchmark_index):
-            if isinstance(row.sebi_category, str) and t.lower() in row.sebi_category.lower():
+            if isinstance(row.sebi_category, str) and t.lower() in canonical_category(row.sebi_category).lower():
                 return b
         return None
     return master.apply(pick, axis=1)
@@ -264,7 +335,7 @@ def category_index(master, series, asof):
     """Equal-weighted daily index of each peer group's Growth options (official-category average path).
     Daily moves beyond +/-20% are treated as data errors and ignored."""
     rows = []
-    g = master[(master.option == "Growth") & master.amfi_code.isin(series.keys())]
+    g = master[(master.option == "Growth") & master.peer_line & master.amfi_code.isin(series.keys())]
     for pg, mem in g.groupby("peer_group"):
         rets = []
         for c in mem.amfi_code:
@@ -414,6 +485,9 @@ def main(offline=False):
             sif_m, sif_n = safe("sif", status, amfi.sif_data, log, default=(pd.DataFrame(), pd.DataFrame()))
             if len(sif_m):
                 master_all = pd.concat([master_all, sif_m], ignore_index=True)
+    master_all = safe("resolve_lines", status, resolve_lines, master_all, norm_navs(nav_store_read()), default=master_all)
+    if "peer_line" not in master_all:
+        master_all["peer_line"], master_all["line_fix"] = True, None
     master_all["benchmark_index"] = bench_map(master_all)
     master_all["peer_group"] = master_all.apply(peer_key, axis=1)
     sib = sibling_map(master_all)
@@ -465,7 +539,7 @@ def main(offline=False):
     if navs is None or not len(navs):
         raise RuntimeError("No NAV history available.")
     asof = navs.date.max()
-    series = {c: A.clean(pd.Series(g.nav.to_numpy(), index=g.date.to_numpy())) for c, g in navs.groupby("amfi_code")}
+    series = {c: A.adjust_units(A.clean(pd.Series(g.nav.to_numpy(), index=g.date.to_numpy()))) for c, g in navs.groupby("amfi_code")}
     log(f"As-of {asof.date()} | schemes with NAVs {len(series):,}")
 
     # ---------- benchmarks
@@ -512,10 +586,10 @@ def main(offline=False):
     master_all.to_csv(C.OUT / "scheme_master.csv", index=False)
 
     # ---------- snapshot of standard measures
-    calc = master_all[master_all.amfi_code.isin(series.keys())]
+    calc = master_all[master_all.amfi_code.isin(series.keys()) & ~master_all.amfi_code.isin(sib.keys())]  # siblings are added below
     fm, risk_end = snapshot(calc, series, bm, cat, asof)
     base_cols = ["amfi_code", "scheme_name", "amc", "scheme_type", "sebi_category", "category_group", "plan", "option",
-                 "peer_group", "benchmark_index", "isin_growth", "isin_reinv"] + \
+                 "peer_group", "benchmark_index", "isin_growth", "isin_reinv", "peer_line", "line_fix"] + \
                 [c for c in master_all.columns if c.startswith("ter_")]
     fm = master_all[[c for c in base_cols if c in master_all.columns]].merge(fm, on="amfi_code", how="inner")
     fm["metrics_basis"] = np.where(fm.option == "IDCW/Other",
@@ -536,7 +610,7 @@ def main(offline=False):
     fm = fm.merge(cat_trailing(cat, asof), on="peer_group", how="left")
 
     # ---------- peer ranks and category stats (Growth options only)
-    g = fm[(fm.option == "Growth") & (fm.metrics_basis == "own NAV")]
+    g = fm[(fm.option == "Growth") & (fm.metrics_basis == "own NAV") & fm.peer_line.astype(bool)]
     rank_cols = [c for c in RANK_COLS_BASE if c in fm] + \
                 [f"{m}_{w}y" for w in C.SNAPSHOT_WINDOWS for m in RANK_COLS_WIN if f"{m}_{w}y" in fm] + \
                 [f"roll_avg_{w.lower()}" for w in C.ROLLING_WINDOWS if f"roll_avg_{w.lower()}" in fm]
