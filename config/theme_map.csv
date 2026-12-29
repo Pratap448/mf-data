@@ -18,4 +18,21 @@ Energy & Power,energy|power|oil|natural resources,NIFTY ENERGY|NIFTY OIL & GAS|B
 Auto & Mobility,\bauto|\bev\b|mobility,NIFTY AUTO|NIFTY EV AND NEW AGE AUTOMOTIVE
 Defence,defen,NIFTY INDIA DEFENCE|BSE INDIA DEFENCE
 ESG,\besg\b,NIFTY 100 ESG SECTOR LEADERS|NIFTY 100 ESG
+Infrastructure,t\.i\.g\.e\.r|build india,NIFTY INFRASTRUCTURE|BSE INDIA INFRASTRUCTURE
+IT & Technology,\bteck\b,NIFTY IT|BSE INFORMATION TECHNOLOGY
+International,taiwan,MSCI WORLD|MSCI ACWI
+Business Cycle,business cycle|sector rotation,NIFTY 500
+Transportation & Logistics,transport|logistic,NIFTY 500
+Innovation,innovat|pioneer,NIFTY 500
+Quant,\bquant\b|quantamental,NIFTY 500
+Housing,housing,NIFTY 500
+Commodities,commodit|\bcomma\b,NIFTY 500
+Exports & Services,export|\bservices\b,NIFTY 500
+Rural,rural,NIFTY 500
+Conglomerates,conglomerate,NIFTY 500
+Ethical,ethical|shariah,NIFTY 500
+Momentum,momentum,NIFTY 500
+Quality,quality,NIFTY 500
+Multi-Factor & Low Volatility,multi.?factor|minimum variance|low volatility,NIFTY 500
+Special Opportunities,special opportunit|\bindia opportunities,NIFTY 500
 Other theme,.,NIFTY 500
