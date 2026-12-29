@@ -19,6 +19,8 @@ Prefix `cat_` = measured against the category-average index instead of the bench
 | benchmark_index |  |
 | isin_growth |  |
 | isin_reinv |  |
+| peer_line |  |
+| line_fix |  |
 | ter_total | expense ratio % |
 | ter_base | expense ratio % |
 | ter_brokerage | expense ratio % |
@@ -39,7 +41,6 @@ Prefix `cat_` = measured against the category-average index instead of the bench
 | ret_7y | trailing point-to-point return %, CAGR above 1 year |
 | ret_10y | trailing point-to-point return %, CAGR above 1 year |
 | ret_si | trailing point-to-point return %, CAGR above 1 year |
-| cy_2016 | calendar-year return % |
 | cy_2017 | calendar-year return % |
 | cy_2018 | calendar-year return % |
 | cy_2019 | calendar-year return % |
@@ -49,6 +50,7 @@ Prefix `cat_` = measured against the category-average index instead of the bench
 | cy_2023 | calendar-year return % |
 | cy_2024 | calendar-year return % |
 | cy_2025 | calendar-year return % |
+| cy_2026 | calendar-year return % |
 | obs_1y |  |
 | ann_return_1y | annualised return % |
 | std_dev_1y | annualised standard deviation % |
